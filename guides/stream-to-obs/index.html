@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111211"><title>Stream from your phone to OBS at home | Roam Live</title><meta name="description" content="Set up Roam Live with OBS at home. Connect Android video and audio over SRT and Tailscale, add remote scene controls and test before broadcasting."><link rel="canonical" href="https://roamlive.app/guides/stream-to-obs/"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="/style.css?v=efe008e86041"><meta property="og:type" content="website"><meta property="og:site_name" content="Roam Live"><meta property="og:title" content="Stream from your phone to OBS at home | Roam Live"><meta property="og:description" content="Set up Roam Live with OBS at home. Connect Android video and audio over SRT and Tailscale, add remote scene controls and test before broadcasting."><meta property="og:url" content="https://roamlive.app/guides/stream-to-obs/"><meta property="og:image" content="https://roamlive.app/assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Roam Live. IRL streaming on Android."><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Roam Live","item":"https://roamlive.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://roamlive.app/guides/"},{"@type":"ListItem","position":3,"name":"Stream from your phone to OBS at home","item":"https://roamlive.app/guides/stream-to-obs/"}]}</script><script src="/site.js" defer></script></head>
-<body><a class="skip-link" href="#main-content">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="Roam Live home"><img src="/assets/wordmark.png" width="659" height="230" alt="Roam Live"></a><nav class="site-nav" aria-label="Main navigation"><a href="/guides/" aria-current="page">Guides</a><a href="/overlays/">Overlays</a><a href="/faq/">FAQs</a><a href="/support/">Support</a><a class="nav-download" href="https://play.google.com/store/apps/details?id=dev.whitespc.roam">Get Roam <span aria-hidden="true">↗</span></a></nav></div></header><main id="main-content" class="wrap"><header class="page-head"><div class="breadcrumbs"><a href="/">Roam Live</a><span aria-hidden="true">/</span><a href="/guides/">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Home OBS</span></div><p class="eyebrow">02 / Home OBS</p><h1>Stream from your phone to OBS at home</h1><p class="lead">Send your camera feed to a home computer running OBS Studio. Use OBS for scenes, overlays and your final broadcast, with scene and broadcast controls on your phone.</p></header><div class="guide-layout"><aside class="page-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#purpose">Why set it up this way</a></li><li><a href="#before-starting">What you need</a></li><li><a href="#install">1. Install the apps</a></li><li><a href="#tailscale">2. Connect your phone and computer with Tailscale</a></li><li><a href="#your-details">3. Fill in your details</a></li><li><a href="#obs-source">4. Set up OBS to receive your phone</a></li><li><a href="#roam-stream">5. Set up Roam</a></li><li><a href="#roam-obs">6. Optional: control OBS from your phone</a></li><li><a href="#test">7. Test it</a></li><li><a href="#public-stream">8. Go live from OBS</a></li><li><a href="#reuse-source-and-brb">Put your phone in every scene</a></li><li><a href="#extras">Extras</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ol><div class="toc-extra"><a href="/guides/">← All guides</a><a href="/support/">Still need a hand? →</a></div></aside><article class="prose"><h2 id="purpose">Why set it up this way</h2>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111211"><title>Stream from your phone to OBS at home | Roam Live</title><meta name="description" content="Set up Roam Live with OBS at home. Connect Android video and audio directly on the same home Wi-Fi or from anywhere over Tailscale, add remote scene controls and test before broadcasting."><link rel="canonical" href="https://roamlive.app/guides/stream-to-obs/"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="/style.css?v=65bca782d0bc"><meta property="og:type" content="website"><meta property="og:site_name" content="Roam Live"><meta property="og:title" content="Stream from your phone to OBS at home | Roam Live"><meta property="og:description" content="Set up Roam Live with OBS at home. Connect Android video and audio directly on the same home Wi-Fi or from anywhere over Tailscale, add remote scene controls and test before broadcasting."><meta property="og:url" content="https://roamlive.app/guides/stream-to-obs/"><meta property="og:image" content="https://roamlive.app/assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Roam Live. IRL streaming on Android."><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Roam Live","item":"https://roamlive.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://roamlive.app/guides/"},{"@type":"ListItem","position":3,"name":"Stream from your phone to OBS at home","item":"https://roamlive.app/guides/stream-to-obs/"}]}</script><script src="/site.js" defer></script></head>
+<body><a class="skip-link" href="#main-content">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="Roam Live home"><img src="/assets/wordmark.png" width="659" height="230" alt="Roam Live"></a><nav class="site-nav" aria-label="Main navigation"><a href="/guides/" aria-current="page">Guides</a><a href="/overlays/">Overlays</a><a href="/faq/">FAQs</a><a href="/support/">Support</a><a class="nav-download" href="https://play.google.com/store/apps/details?id=dev.whitespc.roam">Get Roam <span aria-hidden="true">↗</span></a></nav></div></header><main id="main-content" class="wrap"><header class="page-head"><div class="breadcrumbs"><a href="/">Roam Live</a><span aria-hidden="true">/</span><a href="/guides/">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Home OBS</span></div><p class="eyebrow">02 / Home OBS</p><h1>Stream from your phone to OBS at home</h1><p class="lead">Send your camera feed to a home computer running OBS Studio. Use OBS for scenes, overlays and your final broadcast, with scene and broadcast controls on your phone.</p></header><div class="guide-layout"><aside class="page-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#purpose">Why set it up this way</a></li><li><a href="#before-starting">What you need</a></li><li><a href="#choose-setup">Where are you streaming from?</a></li><li><a href="#install">1. Install the apps</a></li><li><a href="#tailscale">2. Connect your phone and computer</a></li><li><a href="#your-details">3. Fill in your details</a></li><li><a href="#obs-source">4. Set up OBS to receive your phone</a></li><li><a href="#roam-stream">5. Set up Roam</a></li><li><a href="#roam-obs">6. Optional: control OBS from your phone</a></li><li><a href="#test">7. Test it</a></li><li><a href="#public-stream">8. Go live from OBS</a></li><li><a href="#reuse-source-and-brb">Put your phone in every scene</a></li><li><a href="#extras">Extras</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ol><div class="toc-extra"><a href="/guides/">← All guides</a><a href="/support/">Still need a hand? →</a></div></aside><article class="prose"><h2 id="purpose">Why set it up this way</h2>
 <p>Your phone sends its camera and microphone to OBS on your computer at home. OBS turns that into your finished stream and sends it to your platform.</p>
 <ul>
   <li>Your computer does the heavy lifting. Scenes, overlays and alerts all run at home.</li>
   <li>If your phone drops out, OBS keeps the stream up. You don't have to pay for a drop protection service.</li>
   <li>OBS can send your stream to more than one platform.</li>
 </ul>
-<p>This guide uses Tailscale, a separate app that connects your phone to your home computer privately, including on mobile data. Other setups can work too.</p>
+<p>You can connect directly if your phone stays on the same home Wi-Fi network as your computer, or use Tailscale to stream over the internet from anywhere (mobile data or someone else's Wi-Fi).</p>
 
 <div class="diagram-flow" id="how-it-works" role="img" aria-label="Video travels from Roam on your phone to OBS at home, then from OBS to your streaming platform or platforms.">
   <div class="flow-node"><strong>Roam phone</strong><small>Camera and microphone</small></div>
@@ -23,16 +23,31 @@
   <li>A computer that can run OBS Studio 28 or newer. It has to stay on and awake while you stream.</li>
 </ul>
 
+<h2 id="choose-setup">Where are you streaming from?</h2>
+<p>Pick the option that fits how you stream. You can switch at any time.</p>
+<div class="setup-picker" role="group" aria-label="Choose how your phone connects to OBS" data-obs-mode-picker hidden>
+  <button type="button" class="setup-choice" data-obs-mode="wifi" aria-pressed="false">
+    <span class="setup-choice-head"><strong>Same Wi-Fi network</strong><span class="setup-choice-tag">No extra apps</span></span>
+    <span class="setup-choice-desc">Only while your phone is on the same home Wi-Fi as your OBS computer (for example, walking to the kitchen). No Tailscale needed.</span>
+  </button>
+  <button type="button" class="setup-choice" data-obs-mode="tailscale" aria-pressed="true">
+    <span class="setup-choice-head"><strong>Away from home</strong><span class="setup-choice-tag">Uses Tailscale</span></span>
+    <span class="setup-choice-desc">Stream over the internet from anywhere: outside on mobile data, or on another Wi-Fi network (a friend's house, cafe or hotel). Also works at home.</span>
+  </button>
+</div>
+<p class="setup-mode-status" aria-live="polite" data-obs-mode-status hidden></p>
+<p data-mode-nojs>Choose <strong>Same Wi-Fi network</strong> only if your phone stays on the same home Wi-Fi as your OBS computer (skip the Tailscale steps). Choose <strong>Away from home</strong> to stream over the internet from anywhere using Tailscale, whether on mobile data or another Wi-Fi network.</p>
+
 <h2 id="install">1. Install the apps</h2>
 <p>On your phone:</p>
 <ul>
   <li><a href="https://play.google.com/store/apps/details?id=dev.whitespc.roam">Roam Live</a> from Google Play</li>
-  <li><a href="https://play.google.com/store/apps/details?id=com.tailscale.ipn">Tailscale</a> from Google Play</li>
+  <li data-mode-only="tailscale"><a href="https://play.google.com/store/apps/details?id=com.tailscale.ipn">Tailscale</a> from Google Play <span data-mode-nojs>(away from home only)</span></li>
 </ul>
 <p>On your computer:</p>
 <ul>
   <li><a href="https://obsproject.com/download">OBS Studio</a></li>
-  <li>Tailscale for <a href="https://tailscale.com/docs/install/windows">Windows</a>, <a href="https://tailscale.com/docs/install/mac">macOS</a> or <a href="https://tailscale.com/docs/install/linux">Linux</a></li>
+  <li data-mode-only="tailscale">Tailscale for <a href="https://tailscale.com/docs/install/windows">Windows</a>, <a href="https://tailscale.com/docs/install/mac">macOS</a> or <a href="https://tailscale.com/docs/install/linux">Linux</a> <span data-mode-nojs>(away from home only)</span></li>
 </ul>
 <details class="provider">
   <summary>New to OBS?</summary>
@@ -41,71 +56,100 @@
   </div>
 </details>
 
-<h2 id="tailscale">2. Connect your phone and computer with Tailscale</h2>
-<p>Use the same Tailscale account on both.</p>
-<div class="callout">
-  <p><strong>Using another VPN?</strong> Turn it off on the phone and the computer first. Android only runs one VPN at a time, so Tailscale and another VPN can't be on together.</p>
+<h2 id="tailscale">2. Connect your phone and computer</h2>
+
+<div id="wifi-setup" data-mode-only="wifi">
+  <p data-mode-nojs><strong>Same Wi-Fi network (no Tailscale):</strong></p>
+  <ol>
+    <li>Make sure your phone and your computer are connected to the <strong>same home network</strong> (your computer can use Ethernet cable or Wi-Fi on the same router). Don't use a Guest Wi-Fi network, as guest networks usually block devices from talking to each other.</li>
+    <li id="wifi-address">Find your computer's local IP address (usually starts with <code>192.168.</code> or <code>10.</code>). The easiest way is right inside OBS: open <strong>Tools</strong>, then <strong>WebSocket Server Settings</strong>, click <strong>Show Connect Info</strong>, and look at <strong>Server IP</strong>.</li>
+  </ol>
+  <div class="callout" id="wifi-firewall">
+    <p><strong>Windows users: check Private network.</strong> Open Windows <strong>Settings</strong>, then <strong>Network &amp; internet</strong>, open your Wi-Fi or Ethernet connection, and make sure its profile is set to <strong>Private network</strong> (not Public). Windows blocks incoming local connections on Public networks.</p>
+  </div>
+  <details class="provider">
+    <summary>Other ways to find your computer's local IP address</summary>
+    <div class="provider-body">
+      <p><strong>Windows:</strong> Open Command Prompt (press the Windows key, type <code>cmd</code> and press Enter) and run <code>ipconfig</code>. Look for <strong>IPv4 Address</strong> under your active Wi-Fi or Ethernet adapter, for example <code>192.168.1.42</code>.</p>
+      <p><strong>macOS:</strong> Open <strong>System Settings</strong>, then <strong>Network</strong>, click your active Wi-Fi or Ethernet connection, and click <strong>Details</strong> to see <strong>IP address</strong>.</p>
+      <p><strong>Linux:</strong> Open a terminal and run <code>hostname -I</code>. The first address (usually starting with <code>192.168.</code> or <code>10.</code>) is your local IP.</p>
+    </div>
+  </details>
+  <details class="provider">
+    <summary>Will this work if I leave the house?</summary>
+    <div class="provider-body">
+      <p>No. A home network address only works while your phone is on the same home Wi-Fi network as your OBS computer. If you leave the house (whether on mobile data or someone else's Wi-Fi, like a friend's house), switch to <strong>Away from home</strong> at the top of this page and connect with Tailscale instead.</p>
+    </div>
+  </details>
 </div>
-<h3 id="tailscale-phone">On your phone</h3>
-<ol>
-  <li>Open Tailscale and tap <strong>Get Started</strong>.</li>
-  <li>Android asks to set up a VPN connection. Allow it. Android shows this warning for every VPN app.</li>
-  <li>Sign in. If Tailscale opens your browser for this, go back to the Tailscale app when you're done.</li>
-  <li>Check that Tailscale says it is connected.</li>
-</ol>
-<h3 id="tailscale-computer">On your computer</h3>
-<ol>
-  <li>Open Tailscale and sign in with the same account.</li>
-  <li>Check that it says it is connected.</li>
-</ol>
-<details class="provider">
-  <summary>Check that the two can really see each other</summary>
-  <div class="provider-body">
-    <p>Tailscale can say it is connected while the other device has dropped off. The sure check is on the computer. Open Command Prompt on Windows, or a terminal on Linux, and run:</p>
-    <pre><code>tailscale status</code></pre>
-    <p>On a Mac, run <code>/Applications/Tailscale.app/Contents/MacOS/Tailscale status</code> in Terminal.</p>
-    <p>Your phone should be in the list without the word <strong>offline</strong>. If it says offline, turn Tailscale off and on in the phone's Tailscale app, or restart the phone, and run the command again.</p>
+
+<div id="tailscale-setup" data-mode-only="tailscale">
+  <p data-mode-nojs><strong>Away from home (using Tailscale):</strong></p>
+  <p>Use the same Tailscale account on both.</p>
+  <div class="callout">
+    <p><strong>Using another VPN?</strong> Turn it off on the phone and the computer first. Android only runs one VPN at a time, and another VPN on your computer (such as Mullvad) can block Tailscale traffic even when both devices look connected.</p>
   </div>
-</details>
-<details class="provider">
-  <summary>Can't find Tailscale on your computer?</summary>
-  <div class="provider-body">
-    <p>On Windows, Tailscale is an icon near the clock. If you can't see it, click the small up arrow there. Right-click the icon and choose <strong>Log in</strong>.</p>
-    <p>On a Mac, open Tailscale from Applications and follow its setup. It asks you to allow a VPN configuration. After that it sits in the menu bar at the top of the screen.</p>
-  </div>
-</details>
-<details class="provider">
-  <summary>Linux: connect from the terminal</summary>
-  <div class="provider-body">
-    <p>There may be no app icon. Open a terminal and run:</p>
-    <pre><code>tailscale version
+  <h3 id="tailscale-phone">On your phone</h3>
+  <ol>
+    <li>Open Tailscale and tap <strong>Get Started</strong>.</li>
+    <li>Android asks to set up a VPN connection. Allow it. Android shows this warning for every VPN app.</li>
+    <li>Sign in. If Tailscale opens your browser for this, go back to the Tailscale app when you're done.</li>
+    <li>Check that Tailscale says it is connected.</li>
+  </ol>
+  <h3 id="tailscale-computer">On your computer</h3>
+  <ol>
+    <li>Open Tailscale and sign in with the same account.</li>
+    <li>Check that it says it is connected.</li>
+  </ol>
+  <details class="provider">
+    <summary>Check that the two can really see each other</summary>
+    <div class="provider-body">
+      <p>Tailscale can say it is connected while the other device has dropped off. The sure check is on the computer. Open Command Prompt on Windows, or a terminal on Linux, and run:</p>
+      <pre><code>tailscale status</code></pre>
+      <p>On a Mac, run <code>/Applications/Tailscale.app/Contents/MacOS/Tailscale status</code> in Terminal.</p>
+      <p>Your phone should be in the list without the word <strong>offline</strong>. A plain dash (<code>-</code>) next to a device is normal: it means online and idle. If it says <strong>offline</strong>, turn Tailscale off and on in the phone's Tailscale app, or restart the phone, and run the command again.</p>
+    </div>
+  </details>
+  <details class="provider">
+    <summary>Can't find Tailscale on your computer?</summary>
+    <div class="provider-body">
+      <p>On Windows, Tailscale is an icon near the clock. If you can't see it, click the small up arrow there. Right-click the icon and choose <strong>Log in</strong>.</p>
+      <p>On a Mac, open Tailscale from Applications and follow its setup. It asks you to allow a VPN configuration. After that it sits in the menu bar at the top of the screen.</p>
+    </div>
+  </details>
+  <details class="provider">
+    <summary>Linux: connect from the terminal</summary>
+    <div class="provider-body">
+      <p>There may be no app icon. Open a terminal and run:</p>
+      <pre><code>tailscale version
 sudo tailscale up --timeout=5m
 tailscale ip -4</code></pre>
-    <p>The first line checks that Tailscale is installed. The second connects it and prints a sign-in link if one is needed. If <code>sudo</code> asks for a password, type your computer login password. You won't see it as you type. The last line shows the computer's Tailscale address.</p>
-    <p>The <a href="https://tailscale.com/docs/reference/tailscale-cli/up">connect command</a> gives up after five minutes. If no sign-in link appears, press <strong>Ctrl+C</strong>, turn off any other VPN, check that normal browsing works and try again.</p>
-  </div>
-</details>
-<details class="provider">
-  <summary>Can't see your other device?</summary>
-  <div class="provider-body">
-    <p>Check that both devices are signed in to the same Tailscale account and both show as connected. Leave <strong>Exit node</strong> at <strong>None</strong>. If you use another VPN, see Tailscale's notes on <a href="https://tailscale.com/docs/reference/faq/other-vpns">other VPNs</a>.</p>
-    <p>Tailscale's own <a href="https://tailscale.com/docs/install/android">Android steps</a> may help too.</p>
-  </div>
-</details>
-<h3 id="tailscale-check">Find your computer's Tailscale address</h3>
-<p>Open Tailscale on the computer. It shows this computer's address, which starts with <code>100.</code> You need it in the next step. It is also listed beside your computer's name in the Tailscale app on your phone.</p>
+      <p>The first line checks that Tailscale is installed. The second connects it and prints a sign-in link if one is needed. If <code>sudo</code> asks for a password, type your computer login password. You won't see it as you type. The last line shows the computer's Tailscale address.</p>
+      <p>The <a href="https://tailscale.com/docs/reference/tailscale-cli/up">connect command</a> gives up after five minutes. If no sign-in link appears, press <strong>Ctrl+C</strong>, turn off any other VPN, check that normal browsing works and try again.</p>
+    </div>
+  </details>
+  <details class="provider">
+    <summary>Can't see your other device?</summary>
+    <div class="provider-body">
+      <p>Check that both devices are signed in to the same Tailscale account and both show as connected. Leave <strong>Exit node</strong> at <strong>None</strong>. If you use another VPN, see Tailscale's notes on <a href="https://tailscale.com/docs/reference/faq/other-vpns">other VPNs</a>.</p>
+      <p>Tailscale's own <a href="https://tailscale.com/docs/install/android">Android steps</a> may help too.</p>
+    </div>
+  </details>
+  <h3 id="tailscale-check">Find your computer's Tailscale address</h3>
+  <p>Open Tailscale on the computer. It shows this computer's address, which starts with <code>100.</code> You need it in the next step. It is also listed beside your computer's name in the Tailscale app on your phone.</p>
+</div>
 
 <h2 id="your-details">3. Fill in your details</h2>
 <div class="url-builder" data-url-builder>
   <div class="builder-fields" data-builder-only hidden>
-    <p>Type these in once. The page builds the two addresses you need. Nothing you type leaves this page.</p>
+    <p>Type this in once. The page builds the two addresses you need. Nothing you type leaves this page.</p>
     <div class="builder-field">
-      <label for="builder-address">Your computer's Tailscale address</label>
-      <p class="field-hint" id="builder-address-hint">Starts with 100.</p>
+      <label for="builder-address" data-builder-label="address">Your computer's Tailscale address</label>
+      <p class="field-hint" id="builder-address-hint" data-builder-hint="address">Starts with 100.</p>
       <input id="builder-address" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="builder-address-hint builder-address-error" data-builder-input="address">
       <p class="field-error" id="builder-address-error" aria-live="polite"></p>
     </div>
-    <div class="builder-field" id="srt-passphrase">
+    <div class="builder-field" id="srt-passphrase" data-mode-only="tailscale">
       <label for="builder-passphrase">A passphrase for the video link</label>
       <p class="field-hint" id="builder-passphrase-hint">Letters and numbers only. At least 20.</p>
       <input id="builder-passphrase" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="builder-passphrase-hint builder-passphrase-error builder-passphrase-note" data-builder-input="passphrase">
@@ -115,10 +159,13 @@ tailscale ip -4</code></pre>
       <p class="field-note" id="builder-passphrase-note">Keep it somewhere safe. OBS and Roam must use the same one.</p>
     </div>
   </div>
-  <p data-builder-nojs>Replace the two coloured parts. Use letters and numbers only in the passphrase, at least 20. Leave everything else exactly as it is. OBS and Roam must use the same passphrase.</p>
+  <div data-builder-nojs>
+    <p><strong>Away from home (Tailscale):</strong> Replace the two coloured parts below. Use letters and numbers only in the passphrase, at least 20. Leave everything else exactly as it is. OBS and Roam must use the same passphrase.</p>
+    <p><strong>Same Wi-Fi network:</strong> No passphrase is needed. Use your computer's local IP address (for example <code>192.168.1.42</code>): <code>srt://YOUR-LOCAL-IP:1234?mode=listener&amp;latency=500000</code> in OBS and <code>srt://YOUR-LOCAL-IP:1234/live?latency=500</code> in Roam.</p>
+  </div>
   <div class="builder-output">
     <h3>For OBS (step 4)</h3>
-    <pre class="builder-url"><code data-builder-url="obs">srt://<span class="url-mine" data-builder-fill="address">YOUR-COMPUTER-ADDRESS</span>:1234?mode=listener&amp;passphrase=<span class="url-mine" data-builder-fill="passphrase">YOUR-PASSPHRASE</span>&amp;pbkeylen=32&amp;latency=2000000</code></pre>
+    <pre class="builder-url"><code data-builder-url="obs">srt://<span class="url-mine" data-builder-fill="address">YOUR-COMPUTER-ADDRESS</span>:1234?mode=listener<span data-builder-passphrase-part>&amp;passphrase=<span class="url-mine" data-builder-fill="passphrase">YOUR-PASSPHRASE</span>&amp;pbkeylen=32</span>&amp;latency=<span data-builder-latency="obs">2000000</span></code></pre>
     <div class="builder-copy" data-builder-only hidden>
       <button type="button" class="copy-value" data-builder-copy="obs" disabled>Copy<span class="sr-only"> OBS address</span></button>
       <p class="copy-status" aria-live="polite" data-builder-status="obs"></p>
@@ -126,13 +173,13 @@ tailscale ip -4</code></pre>
   </div>
   <div class="builder-output">
     <h3>For Roam (step 5)</h3>
-    <pre class="builder-url"><code data-builder-url="roam">srt://<span class="url-mine" data-builder-fill="address">YOUR-COMPUTER-ADDRESS</span>:1234/live?passphrase=<span class="url-mine" data-builder-fill="passphrase">YOUR-PASSPHRASE</span>&amp;pbkeylen=256&amp;latency=2000</code></pre>
+    <pre class="builder-url"><code data-builder-url="roam">srt://<span class="url-mine" data-builder-fill="address">YOUR-COMPUTER-ADDRESS</span>:1234/live?<span data-builder-passphrase-part>passphrase=<span class="url-mine" data-builder-fill="passphrase">YOUR-PASSPHRASE</span>&amp;pbkeylen=256&amp;</span>latency=<span data-builder-latency="roam">2000</span></code></pre>
     <div class="builder-copy" data-builder-only hidden>
       <button type="button" class="copy-value" data-builder-copy="roam" disabled>Copy<span class="sr-only"> Roam address</span></button>
       <p class="copy-status" aria-live="polite" data-builder-status="roam"></p>
     </div>
   </div>
-  <p class="builder-phone" data-builder-only hidden>Setting up the phone? Open this page on the phone too, type the same two details, and copy the Roam address there.</p>
+  <p class="builder-phone" data-builder-only hidden data-builder-phone>Setting up the phone? Open this page on the phone too, type the same two details, and copy the Roam address there.</p>
 </div>
 <details class="provider">
   <summary>Why two different addresses?</summary>
@@ -152,17 +199,23 @@ tailscale ip -4</code></pre>
   <li>Leave the other settings as they are and click <strong>OK</strong>.</li>
 </ol>
 <p>The source stays blank until Roam starts sending. That's normal.</p>
+<details class="provider" data-mode-only="wifi">
+  <summary>Windows Firewall popup when you click OK?</summary>
+  <div class="provider-body">
+    <p>The first time OBS listens for your phone on home Wi-Fi, Windows Defender Firewall may ask for permission. Tick <strong>Private networks</strong> and click <strong>Allow</strong>. Leave Public networks unticked.</p>
+  </div>
+</details>
 
 <h2 id="roam-stream">5. Set up Roam</h2>
 <ol>
   <li>Open Roam Live and allow the camera and microphone when it asks.</li>
-  <li>Open <strong>Settings</strong>, then <strong>Stream</strong>.</li>
+  <li>Open <strong>Settings</strong>, then <strong>Stream Destination</strong>.</li>
   <li>Paste the Roam address from step 3 into <strong>Stream URL</strong>.</li>
 </ol>
 <details class="provider">
   <summary>Roam says the stream destination isn't valid</summary>
   <div class="provider-body">
-    <p>Check that there are no spaces in the address and no &lt; or &gt; signs left in it. The passphrase must be letters and numbers only. Tap the eye icon in the <strong>Stream URL</strong> box to see the whole address.</p>
+    <p>Check that there are no spaces in the address and no &lt; or &gt; signs left in it. If your address includes a passphrase, it must be letters and numbers only. Tap the eye icon in the <strong>Stream URL</strong> box to see the whole address.</p>
   </div>
 </details>
 
@@ -179,14 +232,16 @@ tailscale ip -4</code></pre>
 <details class="provider">
   <summary>What Show Connect Info is for</summary>
   <div class="provider-body">
-    <p><strong>Show Connect Info</strong> in the same window shows the saved password, so you can check it later. It also shows a <strong>Server IP</strong>, usually starting with 192.168 or 10. Don't use that address. Roam needs the Tailscale address from step 3.</p>
+    <p><strong>Show Connect Info</strong> in the same window shows the saved password, so you can check it later. It also shows a <strong>Server IP</strong>, usually starting with <code>192.168</code> or <code>10</code>.</p>
+    <p data-mode-only="wifi">On <strong>Same Wi-Fi network</strong>, that Server IP is the exact local address Roam needs.</p>
+    <p data-mode-only="tailscale">When streaming <strong>Away from home</strong> with Tailscale, don't use that Server IP. Roam needs your Tailscale address starting with <code>100.</code> from step 3.</p>
   </div>
 </details>
 <p>In Roam, open <strong>Settings</strong>, then <strong>OBS</strong>, and fill in:</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
     <thead><tr><th scope="col">Field</th><th scope="col">What to enter</th></tr></thead>
     <tbody>
-      <tr><td>Host (IP address or hostname)</td><td>Your computer's Tailscale address from step 3. Not the Server IP that OBS shows.</td></tr>
+      <tr><td>Host (IP address or hostname)</td><td><span data-mode-only="wifi">Your computer's local IP address from step 2 (the <strong>Server IP</strong> OBS shows works here).</span><span data-mode-nojs> / </span><span data-mode-only="tailscale">Your computer's Tailscale address from step 3. Not the Server IP that OBS shows.</span></td></tr>
       <tr><td>Port</td><td><code>4455</code></td></tr>
       <tr><td>Password (required)</td><td>The Server Password you typed in OBS</td></tr>
     </tbody>
@@ -202,7 +257,8 @@ tailscale ip -4</code></pre>
   <li>In Roam, hold the <strong>Go live</strong> pill at the top left of the camera screen. Your phone's picture should show up in OBS within a few seconds.</li>
   <li>Talk. On the computer, the bar beside <strong>Roam phone</strong> in OBS's <strong>Audio Mixer</strong> panel should move.</li>
   <li>If you did step 6, tap the <strong>OBS</strong> pill at the top of Roam's camera screen. It opens the OBS controls. Tap a scene to switch to it.</li>
-  <li id="test-mobile-data">Streaming on mobile data? Turn off Wi-Fi on the phone, check Tailscale is still connected, and try again before you leave home. If Roam can't connect after the switch, turn Tailscale off and on in the phone's Tailscale app and try again.</li>
+  <li data-mode-only="wifi">Walk to the room you plan to stream from (such as your kitchen) while watching OBS to make sure your home Wi-Fi reaches smoothly without cutting out.</li>
+  <li id="test-mobile-data" data-mode-only="tailscale">Streaming on mobile data? Turn off Wi-Fi on the phone, check Tailscale is still connected, and try again before you leave home. If Roam can't connect after the switch, turn Tailscale off and on in the phone's Tailscale app and try again.</li>
 </ol>
 <div class="callout important">
   <p><strong>Going live in Roam only sends your camera to OBS.</strong> Nobody is watching yet. Your viewers see the stream once OBS is streaming.</p>
@@ -292,14 +348,14 @@ tailscale ip -4</code></pre>
 <details class="provider">
   <summary>Less delay</summary>
   <div class="provider-body">
-    <p>The addresses use a two-second buffer. It smooths over a patchy connection and it is why OBS shows your phone slightly late. You can try a smaller number, for example <code>1000</code> in the Roam address and <code>1000000</code> in the OBS address. Change both. A smaller buffer breaks up more easily on mobile data.</p>
+    <p>The buffer smooths over brief network hiccups and sets how far behind OBS displays your phone. The Same Wi-Fi network addresses use a half-second buffer (<code>500</code> in Roam and <code>500000</code> in OBS), and the Away from home addresses use a two-second buffer (<code>2000</code> and <code>2000000</code>). On strong home Wi-Fi you can try <code>250</code> and <code>250000</code>; on a steady internet connection you can try <code>1000</code> and <code>1000000</code>. Change both addresses to match. Smaller buffers break up more easily in weak signal.</p>
   </div>
 </details>
 <details class="provider" id="why-tailscale">
   <summary>Why Tailscale, and router ports</summary>
   <div class="provider-body">
-    <p>Tailscale connects your phone to your home computer while you're out. It works through most home routers without changing any settings, and it encrypts everything between your two devices. That keeps your camera feed and your OBS controls private, so nobody else can watch the feed or switch your scenes.</p>
-    <p>You don't need to open any ports on your router. If you opened ports 1234 or 4455 for an older version of this guide, close them. Don't share OBS through Tailscale Funnel either, because that makes it public.</p>
+    <p>If you only stream around your own home Wi-Fi, you don't need Tailscale or any router changes. Both devices already talk directly across your router.</p>
+    <p>Tailscale is only needed when your phone isn't on your home network, such as outside on mobile data or on someone else's Wi-Fi. It works through most home routers without changing any settings, and it encrypts everything between your two devices. You don't need to open any ports on your router. If you opened ports 1234 or 4455 for an older version of this guide, close them. Don't share OBS through Tailscale Funnel either, because that makes it public.</p>
   </div>
 </details>
 <details class="provider">
@@ -308,7 +364,7 @@ tailscale ip -4</code></pre>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
         <thead><tr><th scope="col">Connection</th><th scope="col">What it does</th><th scope="col">Where you set it up</th></tr></thead>
         <tbody>
-          <tr><td>Roam to OBS, using SRT</td><td>Sends your phone's picture and sound</td><td>Roam <strong>Settings</strong> &gt; <strong>Stream</strong> and an OBS media source (steps 4 and 5)</td></tr>
+          <tr><td>Roam to OBS, using SRT</td><td>Sends your phone's picture and sound</td><td>Roam <strong>Settings</strong> &gt; <strong>Stream Destination</strong> and an OBS media source (steps 4 and 5)</td></tr>
           <tr><td>Roam to OBS WebSocket</td><td>Switches scenes and starts or stops the OBS broadcast</td><td>Roam <strong>Settings</strong> &gt; <strong>OBS</strong> (step 6)</td></tr>
           <tr><td>OBS to your platform</td><td>Sends the finished stream to viewers</td><td>OBS <strong>Settings</strong> &gt; <strong>Stream</strong> (step 8)</td></tr>
         </tbody>
@@ -324,8 +380,16 @@ tailscale ip -4</code></pre>
 <p>Copy the Roam address from <a href="#your-details">step 3</a> again and paste it over the old one. To see the whole address in Roam, tap the eye icon in the <strong>Stream URL</strong> box.</p>
 
 <h3>OBS shows nothing from the phone</h3>
-<p>Check that Tailscale is connected on both devices. Check that each app has its own address from step 3 and that both use the same passphrase. Check that <strong>Input Format</strong> is <code>mpegts</code>, the <strong>Roam phone</strong> source's eye icon is on, and no other source covers it. In <strong>Studio Mode</strong>, viewers see the <strong>Program</strong> side. OBS has a guide to <a href="https://obsproject.com/kb/srt-protocol-streaming-guide">receiving SRT</a>.</p>
+<p><span data-mode-only="wifi">Check that your phone and computer are on the same home Wi-Fi (not a Guest network) and that Windows' network profile is set to <strong>Private</strong>. </span><span data-mode-only="tailscale">Check that Tailscale is connected on both devices and that both addresses use the same passphrase. </span>Check that each app has its own address from step 3, that <strong>Input Format</strong> is <code>mpegts</code>, that the <strong>Roam phone</strong> source's eye icon is on, and that no other source covers it. In <strong>Studio Mode</strong>, viewers see the <strong>Program</strong> side. OBS has a guide to <a href="https://obsproject.com/kb/srt-protocol-streaming-guide">receiving SRT</a>.</p>
 <p>The OBS control and the video are separate connections. A working OBS control doesn't mean the video is getting through.</p>
+
+<div id="wifi-troubleshooting" data-mode-only="wifi">
+  <h3>Home Wi-Fi stopped connecting after a restart</h3>
+  <p>Home routers occasionally give your computer a new local IP address after a reboot. Check your computer's address again (step 2). If it changed, build the addresses again in <a href="#your-details">step 3</a> and update OBS and Roam (plus Roam's <strong>Settings</strong> &gt; <strong>OBS</strong> host if you use OBS controls). To prevent it changing in future, you can set a DHCP reservation for your computer in your router settings.</p>
+
+  <h3>On the same Wi-Fi, but the phone can't reach the computer</h3>
+  <p>Check three things: (1) make sure neither device is on a <strong>Guest Wi-Fi</strong> network, which blocks device-to-device connections; (2) on Windows, check that your network profile is <strong>Private</strong> (not Public) and allow OBS through Windows Firewall on Private networks for UDP port <code>1234</code> and TCP port <code>4455</code>; and (3) temporarily turn off any VPN app on the phone or computer while testing, as some VPNs block local network traffic.</p>
+</div>
 
 <h3>OBS doesn't pick up the phone after a restart</h3>
 <p>Wait a few seconds after stopping Roam before you start it again. OBS needs a moment to reopen. Setting <strong>Reconnect Delay</strong> to 1 second shortens the wait.</p>
@@ -338,26 +402,31 @@ tailscale ip -4</code></pre>
 <ol>
   <li>Is OBS open on the computer, and is the computer awake? Roam can only connect while OBS is running.</li>
   <li>On the computer, open its web browser and go to <code>http://127.0.0.1:4455/</code>. A plain page that says <strong>426</strong> or <strong>Upgrade Required</strong> means OBS's WebSocket server is on. Anything else: open <strong>Tools</strong>, then <strong>WebSocket Server Settings</strong>, and tick <strong>Enable WebSocket server</strong>.</li>
-  <li>On the computer, run <code>tailscale status</code> (see <a href="#tailscale-computer">step 2</a> for the command on each system). If your phone's line says <strong>offline</strong>, the phone's Tailscale has dropped off, whatever its app shows. Turn Tailscale off and on in the phone's app, or restart the phone, and run the command again.</li>
-  <li>On the phone, open its browser and type <code>http://YOUR-COMPUTER-ADDRESS:4455/</code> into the address bar at the top, with your computer's Tailscale address in place of YOUR-COMPUTER-ADDRESS and with the <code>http://</code> part. The same 426 page means the phone reaches OBS, so the problem is in Roam's OBS settings: the address, the port <code>4455</code>, the password, or <strong>Enable Authentication</strong> unticked in OBS. If the page never loads, the two devices can't see each other: check both Tailscale apps are signed in to the same account, and that <strong>Allow incoming connections</strong> is on in the computer's Tailscale preferences.</li>
+  <li data-mode-only="tailscale">On the computer, run <code>tailscale status</code> (see <a href="#tailscale-computer">step 2</a> for the command on each system). A plain dash (<code>-</code>) next to a device is normal and means online and idle. If your phone's line says <strong>offline</strong>, the phone's Tailscale has dropped off, whatever its app shows. Turn Tailscale off and on in the phone's app, or restart the phone, and run the command again.</li>
+  <li>On the phone, open its browser and type <code>http://YOUR-COMPUTER-ADDRESS:4455/</code> into the address bar at the top, with your computer's address from step 2 in place of YOUR-COMPUTER-ADDRESS and with the <code>http://</code> part. The same 426 page means the phone reaches OBS, so the problem is in Roam's OBS settings: the address, the port <code>4455</code>, the password, or <strong>Enable Authentication</strong> unticked in OBS. If the page never loads, the two devices can't see each other<span data-mode-only="wifi">: check both devices are on the same main home Wi-Fi, Windows is set to Private network, and any VPN is off</span><span data-mode-only="tailscale">: check both Tailscale apps are signed in to the same account, any other VPN (such as Mullvad) is off on both devices, and <strong>Allow incoming connections</strong> is on in the computer's Tailscale preferences</span>.</li>
 </ol>
 <p>Put only the address in <strong>Host (IP address or hostname)</strong>, without <code>http://</code>, <code>ws://</code>, a port or a path. See OBS's <a href="https://obsproject.com/kb/remote-control-guide">remote control guide</a>.</p>
 
-<h3>Which password goes where?</h3>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
-    <thead><tr><th scope="col">Secret</th><th scope="col">Where it lives</th></tr></thead>
-    <tbody>
-      <tr><td>The passphrase</td><td>Inside the two long addresses from step 3, and nowhere else. OBS and Roam must carry the same one.</td></tr>
-      <tr><td>The WebSocket Server Password</td><td>Only in OBS's <strong>WebSocket Server Settings</strong> and in Roam under <strong>Settings</strong>, then <strong>OBS</strong>, in <strong>Password</strong>.</td></tr>
-    </tbody>
-  </table></div>
-<p>Not sure which is which? Replace both. Make a new passphrase in <a href="#your-details">step 3</a> and paste both addresses again, then type a new Server Password in OBS and in Roam.</p>
+<div data-mode-only="tailscale">
+  <h3>Tailscale shows "DNS unavailable" or another VPN is on</h3>
+  <p>If your phone's Tailscale app shows a warning triangle with <strong>DNS unavailable</strong>, or neither OBS control nor streaming connects even though both devices list an IP, check whether another VPN (such as Mullvad, NordVPN or Proton VPN) is running on your computer or phone. Turn the other VPN completely off on both devices, toggle Tailscale off and back on, and check <code>tailscale status</code> again.</p>
 
-<h3>It worked on Wi-Fi but not on mobile data</h3>
-<p>The phone's Tailscale can drop off when the network changes. Turn Wi-Fi off, then turn Tailscale off and on in the phone's Tailscale app. Android shows a key icon at the top of the screen while a VPN such as Tailscale is on. Then run the checks above. To stop Android pausing it on an outing, set Tailscale and Roam Live to <strong>Unrestricted</strong> battery use (the phone's <strong>Settings</strong>, then <strong>Apps</strong>, the app, then <strong>Battery</strong>). Samsung phones need this most.</p>
+  <h3>Which password goes where?</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
+      <thead><tr><th scope="col">Secret</th><th scope="col">Where it lives</th></tr></thead>
+      <tbody>
+        <tr><td>The passphrase</td><td>Inside the two long addresses from step 3, and nowhere else. OBS and Roam must carry the same one.</td></tr>
+        <tr><td>The WebSocket Server Password</td><td>Only in OBS's <strong>WebSocket Server Settings</strong> and in Roam under <strong>Settings</strong>, then <strong>OBS</strong>, in <strong>Password</strong>.</td></tr>
+      </tbody>
+    </table></div>
+  <p>Not sure which is which? Replace both. Make a new passphrase in <a href="#your-details">step 3</a> and paste both addresses again, then type a new Server Password in OBS and in Roam.</p>
 
-<h3>Tailscale stopped working after a virus scan or an update</h3>
-<p>Antivirus software can quarantine Tailscale. Repair or reinstall it from <a href="https://tailscale.com/download">tailscale.com</a> and restart the computer. Check that the computer still has the same <code>100.</code> address. A reinstall can give it a new one; if so, build the addresses again in <a href="#your-details">step 3</a> and update OBS and Roam. Check that <strong>Allow incoming connections</strong> is ticked in Tailscale's preferences. If OBS's settings were reset as well, type the Server Password again and check that the <strong>Roam phone</strong> source is still there.</p>
+  <h3>It worked on Wi-Fi but not on mobile data</h3>
+  <p>The phone's Tailscale can drop off when the network changes. Turn Wi-Fi off, then turn Tailscale off and on in the phone's Tailscale app. Android shows a key icon at the top of the screen while a VPN such as Tailscale is on. Then run the checks above. To stop Android pausing it on an outing, set Tailscale and Roam Live to <strong>Unrestricted</strong> battery use (the phone's <strong>Settings</strong>, then <strong>Apps</strong>, the app, then <strong>Battery</strong>). Samsung phones need this most.</p>
+
+  <h3>Tailscale stopped working after a virus scan or an update</h3>
+  <p>Antivirus software can quarantine Tailscale. Repair or reinstall it from <a href="https://tailscale.com/download">tailscale.com</a> and restart the computer. Check that the computer still has the same <code>100.</code> address. A reinstall can give it a new one; if so, build the addresses again in <a href="#your-details">step 3</a> and update OBS and Roam. Check that <strong>Allow incoming connections</strong> is ticked in Tailscale's preferences. If OBS's settings were reset as well, type the Server Password again and check that the <strong>Roam phone</strong> source is still there.</p>
+</div>
 
 <h3>The feed stops a while after you leave home</h3>
 <p>The computer went to sleep. On Windows, open <strong>Settings</strong>, then <strong>System</strong>, then <strong>Power</strong> (or <strong>Power &amp; battery</strong>), and set sleep while plugged in to <strong>Never</strong>. On a Mac, open <strong>System Settings</strong>, search for sleep, and stop it sleeping automatically while plugged in.</p>
@@ -368,17 +437,17 @@ tailscale ip -4</code></pre>
 <h3>The audio bar moves, but the recording is silent</h3>
 <p>Check that the <strong>Roam phone</strong> source isn't muted in OBS and is on the audio track your recording or stream uses. If its monitoring is set to <strong>Monitor Only (mute output)</strong>, it's left out of your stream and recordings. Don't also pick up the same sound through Desktop Audio or a second mic, or you'll get an echo.</p>
 
-<h3>Mobile data is choppy</h3>
-<p>In Roam, try <strong>Data saver</strong> under <strong>Video quality</strong>, with <strong>Auto bitrate</strong> on. Check the home internet too. When Tailscale can't connect your devices directly, it sends traffic through a relay, and that can be too slow for steady video. See Tailscale's page on <a href="https://tailscale.com/docs/reference/connection-types">direct and relayed connections</a>.</p>
+<h3 data-mode-only="tailscale">Mobile data is choppy</h3>
+<p data-mode-only="tailscale">In Roam, try <strong>Data saver</strong> under <strong>Video quality</strong>, with <strong>Auto bitrate</strong> on. Check the home internet too. When Tailscale can't connect your devices directly, it sends traffic through a relay, and that can be too slow for steady video. See Tailscale's page on <a href="https://tailscale.com/docs/reference/connection-types">direct and relayed connections</a>.</p>
 
 <h3>The feed and normal internet both stop</h3>
-<p>Stop Roam and OBS, then check normal internet on both devices. Use a network cable for the home computer if you can. Try a short test on mobile data before going back to higher quality.</p>
+<p>Stop Roam and OBS, then check normal internet on both devices. Use a network cable for the home computer if you can. Try a short test before going back to higher quality.</p>
 
 <h3>A firewall blocks the connection</h3>
-<p>The video uses UDP port 1234 and the OBS controls use TCP port 4455, between your two devices over Tailscale. Allow only that on the computer's firewall, and check any Tailscale access rules. Don't turn the firewall off or open ports on your router. Tailscale's <a href="https://tailscale.com/docs/reference/troubleshooting/connectivity">connection troubleshooting</a> can help.</p>
+<p>The video uses UDP port 1234 and the OBS controls use TCP port 4455, between your two devices. Allow only those ports on the computer's Private network firewall<span data-mode-only="tailscale">, and check any Tailscale access rules</span>. Don't turn the firewall off or open ports on your router.<span data-mode-only="tailscale"> Tailscale's <a href="https://tailscale.com/docs/reference/troubleshooting/connectivity">connection troubleshooting</a> can help.</span></p>
 
-<h3>Tailscale is off and the phone has no internet</h3>
-<p>Android's <strong>Always-on VPN</strong> or <strong>Block connections without VPN</strong> may be waiting for a VPN that isn't connected. This setup doesn't need either, or an exit node. Reconnect Tailscale and check that normal browsing works.</p>
+<h3 data-mode-only="tailscale">Tailscale is off and the phone has no internet</h3>
+<p data-mode-only="tailscale">Android's <strong>Always-on VPN</strong> or <strong>Block connections without VPN</strong> may be waiting for a VPN that isn't connected. This setup doesn't need either, or an exit node. Reconnect Tailscale and check that normal browsing works.</p>
 
 <p>Still stuck? <a href="/support/">Get in touch</a> and say which step failed, plus your Roam version, phone model, computer system and OBS version. Remove passwords, full stream addresses and account details from screenshots and logs first.</p>
 <div class="next-guide"><p>Need something else?</p><a href="/guides/">Choose another guide <span aria-hidden="true">→</span></a></div></article></div></main><footer class="site-footer"><div class="wrap footer-inner"><div class="footer-brand"><span class="live-dot" aria-hidden="true"></span><span>Roam Live · IRL streaming on Android</span></div><nav class="footer-links" aria-label="Footer navigation"><a href="/guides/">Guides</a><a href="/overlays/">Overlays</a><a href="/faq/">FAQs</a><a href="/support/">Support</a><a id="privacy-title" href="/privacy/">Privacy</a><a href="https://x.com/RoamLiveapp">X</a><a href="https://discord.com/invite/fCzGX3dMp">Discord</a></nav></div></footer></body></html>
