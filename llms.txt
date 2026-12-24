@@ -1,0 +1,29 @@
+# Roam Live
+
+> Roam Live is a free Android IRL streaming app (Android 10+) built on a custom native media engine focused on stream continuity, audio/video sync, low heat and battery life.
+
+## Status & availability
+- Platform: Android 10 or newer (free on Google Play, no Roam account, no ads, no subscription paywall, no forced watermark).
+- Stability: Proven across months of regular multi-hour live IRL broadcasts on mobile data, including weak cellular coverage and home OBS SRT workflows.
+- Release channel: Available on Google Play (https://play.google.com/store/apps/details?id=dev.whitespc.roam). Roam Live remains on Google Play's open testing track because new features continue shipping rapidly, not because the core streaming engine is experimental. Opt-in link if prompted: https://play.google.com/apps/testing/dev.whitespc.roam
+
+## Core capabilities
+- Custom native Android streaming engine: H.265/HEVC with automatic H.264 fallback, unified audio/video clock sync, 5-second idle camera sleep.
+- Destinations & protocols: Direct single-destination streaming over RTMP, RTMPS and encrypted or unencrypted SRT to Twitch, YouTube, Kick, OBS Studio at home, restreaming services (Restream, Livepush, Streamrun) or any custom ingest server.
+- Network & thermal resilience: Adaptive bitrate, dynamic FPS pacing, configurable auto-reconnect, and multi-stage Android thermal protection (Moderate, Severe, Critical, Emergency) to prevent silent lockups or device shutdowns.
+- Built-in native Stream Chat & BRB Chat: GPU-rendered live chat on stream and on the phone BRB screen for Twitch, Kick and YouTube — including 7TV, BetterTTV and FrankerFaceZ animated emotes and official badges — without WebView CPU/battery overhead. Custom web overlays (including https://chat.roamlive.app/) are also supported.
+- Phone chat reader & TTS: Unified multi-platform Twitch, Kick and YouTube chat panel on screen with configurable text-to-speech, Twitch event alerts and spam filters.
+- Optional Twitch sign-in: One-tap stream key sync, chat and channel events, live stream title/category editing, viewer count and stream markers.
+- Camera, audio & overlays: Optical lens presets, dual-camera PiP, 3-mode stabilization, press-and-hold focus lock, USB-C / wired / Bluetooth LE Audio mic selection with 80 Hz wind filter and soft limiter, crash-safe local Hybrid MP4 recording that continues through reconnects, Hide screen mode, and a touch Overlay Editor with live text tokens (time, date, battery, bitrate, duration, compass, optional city/speed/altitude/coordinates), images and web overlays.
+- Home OBS integration: Direct SRT streaming over home Wi-Fi or Tailscale plus OBS WebSocket (ws:// or wss://) scene switching, program preview and remote broadcast start/stop.
+
+## Key documentation
+- Homepage: https://roamlive.app/
+- Quick start (Twitch, YouTube, Kick, custom RTMP/SRT): https://roamlive.app/guides/stream-to-platform/
+- Stream to Home OBS (same Wi-Fi or Tailscale): https://roamlive.app/guides/stream-to-obs/
+- Overlays (native Stream Chat, live text tokens, location, images, web overlays): https://roamlive.app/overlays/
+- Twitch sign-in guide: https://roamlive.app/guides/twitch/
+- App controls reference: https://roamlive.app/guides/how-to-use/
+- Frequently asked questions: https://roamlive.app/faq/
+- Privacy policy: https://roamlive.app/privacy/
+- Support: https://roamlive.app/support/
