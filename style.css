@@ -96,3 +96,23 @@
 .setup-mode-status:empty{margin:0;min-height:0}
 @media(max-width:600px){.setup-picker{grid-template-columns:1fr}}
 @media(max-width:420px){.url-builder{padding:17px}.setup-choice{padding:15px 16px}}
+.prose a.button{color:var(--bg);text-decoration:none;text-align:center}
+.prose a.button:hover{color:var(--bg)}
+.prose a.button.secondary{color:var(--ink)}
+.prose a.button.secondary:hover{color:var(--ink)}
+.quick-steps{grid-template-columns:minmax(0,1fr)}
+.quick-steps>li{min-width:0;overflow-wrap:anywhere}
+.quick-steps strong{display:inline;margin-bottom:0}
+.quick-steps>li>strong:first-child{display:block;margin-bottom:5px}
+.quick-steps p+p,.quick-steps p+ul,.quick-steps p+ol,.quick-steps ul+p,.quick-steps ol+p,.quick-steps [data-os-only]+p{margin-top:10px}
+.quick-steps ul,.quick-steps ol{margin:10px 0 0;font-size:.9rem}
+.setup-picker.three-up{grid-template-columns:repeat(3,minmax(0,1fr))}
+.setup-picker.three-up .setup-choice{min-height:76px;overflow-wrap:anywhere}
+.os-download-panel{padding:22px 24px;margin:18px 0 24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.os-download-panel h3{margin:0 0 8px;font-size:1.15rem}
+.os-download-panel .actions{margin:16px 0 12px}
+.os-download-panel p:last-child{margin-bottom:0}
+.os-inline-note{margin:12px 0 0;padding:12px 15px;border-left:3px solid var(--red);border-radius:0 8px 8px 0;background:#221d19;font-size:.87rem}
+.os-inline-note p:last-child{margin-bottom:0}
+@media(max-width:900px){.setup-picker.three-up{grid-template-columns:1fr}}
+@media(max-width:420px){.os-download-panel{padding:18px}}

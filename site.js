@@ -19,18 +19,34 @@
   }
 
   let selectObsMode = null;
+  let selectReceiverOs = null;
   const openAnchor = () => {
     let id;
-    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return false; }
+    if (!id) return false;
     const target = document.getElementById(id);
-    if (!target) return;
+    if (!target) return false;
+    let revealed = false;
     const modeHolder = target.closest('[data-mode-only]');
     if (modeHolder && selectObsMode) {
+      if (modeHolder.hidden) revealed = true;
       selectObsMode(modeHolder.dataset.modeOnly, false);
     }
+    const osHolder = target.closest('[data-os-only]');
+    if (osHolder && selectReceiverOs) {
+      if (osHolder.hidden) revealed = true;
+      selectReceiverOs(osHolder.dataset.osOnly, false);
+    }
     const detail = target.closest('details');
-    if (detail) detail.open = true;
-    target.querySelectorAll('details').forEach(node => { node.open = true; });
+    if (detail) {
+      if (!detail.open) revealed = true;
+      detail.open = true;
+    }
+    target.querySelectorAll('details').forEach(node => {
+      if (!node.open) revealed = true;
+      node.open = true;
+    });
+    return revealed;
   };
 
   // Home OBS guide: lets the reader choose Same Wi-Fi network or Away from home (Tailscale),
@@ -294,9 +310,69 @@
     try { target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { target = null; }
     if (target) target.scrollIntoView();
   } else {
-    openAnchor();
+    const osPicker = document.querySelector('[data-os-picker]');
+    if (osPicker) {
+      const osButtons = [...osPicker.querySelectorAll('[data-os-choice]')];
+      const osOnlyNodes = [...document.querySelectorAll('[data-os-only]')];
+      const osNoJsNodes = [...document.querySelectorAll('[data-os-nojs]')];
+      const osStatus = document.querySelector('[data-os-status]');
+      const osMobileNote = document.querySelector('[data-os-mobile-note]');
+      const osLabels = {
+        windows: 'Showing Windows download and setup steps.',
+        macos: 'Showing macOS download and setup steps.',
+        linux: 'Showing Linux download and setup steps.',
+      };
+      const detectOs = () => {
+        const ua = navigator.userAgent || '';
+        const plat = (navigator.userAgentData?.platform || navigator.platform || '').toString();
+        const isIpadDesktop = (navigator.maxTouchPoints || 0) > 1 && /Mac/i.test(plat || ua);
+        const isMobile = Boolean(navigator.userAgentData?.mobile) ||
+          /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
+          isIpadDesktop;
+        if (isMobile) return { os: 'windows', mobile: true };
+        if (/Win/i.test(plat) || /Windows/i.test(ua)) return { os: 'windows', mobile: false };
+        if (/Mac/i.test(plat) || /Macintosh|Mac OS X/i.test(ua)) return { os: 'macos', mobile: false };
+        if ((/Linux/i.test(plat) || /Linux/i.test(ua)) && !/Android|CrOS/i.test(ua)) {
+          return { os: 'linux', mobile: false };
+        }
+        return { os: 'windows', mobile: false };
+      };
+      selectReceiverOs = (os, announce = true) => {
+        const active = Object.prototype.hasOwnProperty.call(osLabels, os) ? os : 'windows';
+        osButtons.forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.osChoice === active));
+        });
+        osOnlyNodes.forEach(node => {
+          node.hidden = node.dataset.osOnly !== active;
+        });
+        if (osStatus) {
+          osStatus.textContent = announce ? osLabels[active] : '';
+        }
+      };
+      osButtons.forEach(btn => {
+        btn.addEventListener('click', () => selectReceiverOs(btn.dataset.osChoice, true));
+      });
+      const detected = detectOs();
+      osPicker.hidden = false;
+      if (osStatus) osStatus.hidden = false;
+      if (osMobileNote) osMobileNote.hidden = !detected.mobile;
+      osNoJsNodes.forEach(node => { node.hidden = true; });
+      selectReceiverOs(detected.os, false);
+      openAnchor();
+      let target;
+      try { target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { target = null; }
+      if (target) target.scrollIntoView();
+    } else {
+      openAnchor();
+    }
   }
-  window.addEventListener('hashchange', openAnchor);
+  window.addEventListener('hashchange', () => {
+    if (openAnchor()) {
+      let target;
+      try { target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { target = null; }
+      if (target) target.scrollIntoView();
+    }
+  });
 
   const input = document.querySelector('[data-faq-search]');
   if (!input) return;
