@@ -41,10 +41,11 @@
   <summary>YouTube</summary>
   <div class="provider-body">
     <ol>
-      <li>Open <strong>YouTube Studio &gt; Create &gt; Go Live</strong>. Create or select your broadcast and choose its visibility.</li>
-      <li>Copy <strong>Stream URL</strong> and <strong>Stream key</strong> from Live Control Room. Join them with one slash to get your complete stream address.</li>
+      <li>Open <strong>YouTube Studio &gt; Create &gt; Go Live</strong> and select the <strong>Stream</strong> tab on the left (not Webcam). Click <strong>Edit</strong> to set your title and visibility (choose <strong>Private</strong> if you want a hidden test first).</li>
+      <li>Copy your <strong>Stream key</strong>: in YouTube Studio's current layout, look at the <strong>top-right bar of the black video preview box</strong> (<code>Key: Default stream key</code>) and click the <strong>Copy</strong> icon beside it. Do not click <em>Manage stream key</em> &mdash; that only edits key profiles. (Older layouts show Stream key in <strong>Stream settings</strong> below the preview.)</li>
+      <li>Copy your <strong>Stream URL</strong> from <strong>Stream settings</strong> below the preview (usually <code>rtmp://a.rtmp.youtube.com/live2</code>), then join the URL and key with one slash.</li>
     </ol>
-    <p>For RTMPS, use the lock beside Stream URL to obtain YouTube's encrypted destination. Copy the entire address: its hostname changes as well as the protocol. <a href="https://support.google.com/youtube/answer/10364924?hl=en">YouTube RTMPS setup</a></p>
+    <p>For encrypted <strong>RTMPS</strong>, use YouTube's RTMPS server address &mdash; <strong>both</strong> the protocol and the hostname need the <code>s</code> (<code>rtmps://a.rtmps.youtube.com/live2/YOUR_YOUTUBE_STREAM_KEY</code>). Changing only <code>rtmp://</code> to <code>rtmps://</code> on <code>a.rtmp.youtube.com</code> fails TLS certificate verification. <a href="https://support.google.com/youtube/answer/10364924?hl=en">YouTube RTMPS setup</a></p>
     <pre><code>rtmp://a.rtmp.youtube.com/live2/YOUR_YOUTUBE_STREAM_KEY
 rtmps://a.rtmps.youtube.com/live2/YOUR_YOUTUBE_STREAM_KEY</code></pre>
     <p>These show the usual shapes. Use the server supplied by your own Live Control Room if it differs.</p>
@@ -89,7 +90,7 @@ rtmps://a.rtmps.youtube.com/live2/YOUR_YOUTUBE_STREAM_KEY</code></pre>
 </details>
 
 <h2 id="enter-url">2. Enter it in Roam</h2>
-<p>Tap the <strong>Settings gear &gt; Stream</strong> and paste your complete address into <strong>Stream URL</strong>.</p>
+<p>Tap the <strong>Settings gear &gt; Stream Destination</strong> and paste your complete address into <strong>Stream URL</strong>.</p>
 <div class="callout">
   <h3>Before you go live</h3>
   <p>Streaming works a phone hard on its own. To give it the best chance, close other apps before you start and avoid running anything else over Roam while you are live. Start with a cool phone and keep it where air can reach it. If it gets too hot, Roam lowers the picture quality and can end the stream to protect the phone.</p>

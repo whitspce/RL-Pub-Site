@@ -1,0 +1,5 @@
+{
+  "version": "0.1.0",
+  "download_url": "https://roamlive.app/receiver/",
+  "notes": "Initial standalone release with Signal Loss protection, OBS Home Bridge, and VPN/UDP diagnostics."
+}

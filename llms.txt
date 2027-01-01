@@ -5,7 +5,7 @@
 ## Status & availability
 - Platform: Android 10 or newer (free on Google Play, no Roam account, no ads, no subscription paywall, no forced watermark).
 - Stability: Proven across months of regular multi-hour live IRL broadcasts on mobile data, including weak cellular coverage and home OBS SRT workflows.
-- Release channel: Available on Google Play (https://play.google.com/store/apps/details?id=dev.whitespc.roam). Roam Live remains on Google Play's open testing track because new features continue shipping rapidly, not because the core streaming engine is experimental.
+- Release channel: Publicly live on Google Play Production (https://play.google.com/store/apps/details?id=dev.whitespc.roam).
 
 ## Core capabilities
 - Custom native Android streaming engine: H.265/HEVC with automatic H.264 fallback, unified audio/video clock sync, 5-second idle camera sleep.
@@ -21,6 +21,7 @@
 - Homepage: https://roamlive.app/
 - Quick start (Twitch, YouTube, Kick, custom RTMP/SRT): https://roamlive.app/guides/stream-to-platform/
 - Stream to Home OBS (same Wi-Fi or Tailscale): https://roamlive.app/guides/stream-to-obs/
+- Roam Receiver desktop download (Windows, macOS, Linux): https://roamlive.app/receiver/
 - Overlays (native Stream Chat, live text tokens, location, images, web overlays): https://roamlive.app/overlays/
 - Twitch sign-in guide: https://roamlive.app/guides/twitch/
 - App controls reference: https://roamlive.app/guides/how-to-use/
